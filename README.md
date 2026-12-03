@@ -1,58 +1,37 @@
-# Projeto de Disciplina: Redes de Computadores
-# *Monitorador de Recursos de Sistema*
+# Monitorador de Recursos de Sistema
 
-## Do quê se trata?
+## Sobre o projeto
 
-Trata-se de uma aplicação que, por meio de um servidor intermediário, permite com que haja o compartilhamento de recursos de um computador cadastrado na aplicação e, também, visualização dos dados compartilhados por algum computador "on-line".
+O Monitorador de Recursos de Sistema permite compartilhar e visualizar, por meio de um servidor intermediário, informações de um computador conectado, como uso de CPU, memória, disco e bateria.
 
-## Como rodar?
+## Como executar um teste local
 
-### Linux 🐧:
+É necessário ter Python instalado. No terminal, entre na pasta do projeto e instale as dependências:
 
-#### 1. Instalar python (se não já tiver instalado):
-```
-sudo apt update
-sudo apt install python3 python3-pip
+```bash
+python -m pip install -r requirements.txt
 ```
 
-#### 2. Instalar os requisitos do projeto (bibliotecas Python):
-```
-pip3 install -r requirements.txt
-```
+No Linux, se o comando `python` não estiver disponível, use `python3` nos comandos abaixo.
 
-#### 3. Instalar os requisitos adicionais:
-```
-sudo apt install curl git unzip xz-utils zip libglu1-mesa
-```
+1. Em um terminal, inicie o servidor e mantenha-o em execução:
 
-#### 4. Rodar o projeto:
-```
-python3 client.py
-```
-### Windows 🪟:
+   ```bash
+   python server.py
+   ```
 
-#### 1. Instalar python (se não já tiver instalado):
-Instalador Python do [Site Oficial](https://www.python.org/downloads/).
+2. Em dois outros terminais, inicie duas instâncias do cliente:
 
-#### 2. Instalar os requisitos do projeto (bibliotecas Python):
-```
-pip3 install -r requirements.txt
-```
+   ```bash
+   python client.py
+   ```
 
-#### 3. Instalar os requisitos adicionais:
-```
-choco install git
-```
+3. Nas duas instâncias, informe o IP da máquina onde o servidor está sendo executado.
+4. Em uma instância, escolha **Register as Sharer** e informe um username.
+5. Na outra, escolha **Request Sharer Data** e informe o mesmo username.
 
-#### 4. Rodar o projeto:
-```
-python3 client.py
-```
+Para descobrir o IP da máquina que está executando o servidor, use `ipconfig` no Windows ou `ip addr` no Linux. É necessário informar esse IP no cliente; se o servidor estiver no mesmo computador usado para o teste, informe o IP desse computador. Em testes entre máquinas diferentes, ambas precisam conseguir se comunicar pela rede.
 
-## Como utilizar?
+## Este projeto é uma melhoria!
 
-- Na primeira janela, entrar o IP do servidor
-- Escolher o tipo de usuário que será
-- Caso seja o usuário compartilhador, precisa inserir um nome de usuário nome
-- Caso seja o usuário visualizador, precisa inserir o nome do usuário que quer visualizar os dados
-
+Este trabalho é uma melhoria de um projeto já existente. Foram aprimorados o protocolo de comunicação entre cliente e servidor, o tratamento de conexões e o funcionamento da interface, preservando a proposta original de compartilhar e visualizar recursos do sistema.
